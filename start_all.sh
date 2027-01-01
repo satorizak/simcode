@@ -41,18 +41,18 @@ echo "[start_all] Restoring portal.html into novnc web root..."
 sudo cp /workspaces/simcode/portal.html /usr/share/novnc/portal.html
 
 echo "[start_all] Launching viewer sessions..."
-setsid nohup bash /workspaces/simcode/launch_user.sh 1 6081 > "$LOGDIR/session1.log" 2>&1 < /dev/null &
+setsid nohup bash /workspaces/simcode/launch_user.sh 1 6082 > "$LOGDIR/session1.log" 2>&1 < /dev/null &
 disown
 setsid nohup bash /workspaces/simcode/launch_user.sh 2 8080 > "$LOGDIR/session2.log" 2>&1 < /dev/null &
 disown
 
 sleep 5
 
-echo "[start_all] Done. Logs in $LOGDIR — ports 6081 and 8080 should be reachable shortly."
+echo "[start_all] Done. Logs in $LOGDIR — ports 6082 and 8080 should be reachable shortly."
 
 if [ -n "${CODESPACE_NAME:-}" ]; then
   echo "[start_all] Current Codespace name: $CODESPACE_NAME"
-  echo "[start_all] Portal URL: https://${CODESPACE_NAME}-6081.app.github.dev/portal.html"
+  echo "[start_all] Portal URL: https://${CODESPACE_NAME}-6082.app.github.dev/portal.html"
   echo "[start_all] If this differs from the GitHub Pages portal (satorizak.github.io/simcode),"
   echo "[start_all] update CODESPACE_NAME in index.html to match."
 else
