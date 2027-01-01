@@ -25,7 +25,7 @@ x11vnc -display $DISPLAY_ID -nopw -listen localhost -rfbport $VNC_PORT -forever 
 sleep 1
 
 # Bind web browser endpoint to web port
-websockify --web=/usr/share/novnc/ $WEB_PORT localhost:$VNC_PORT &
+websockify --web=/usr/share/novnc/ [::]:$WEB_PORT localhost:$VNC_PORT &
 sleep 1
 
 # Launch Singularity into this display
